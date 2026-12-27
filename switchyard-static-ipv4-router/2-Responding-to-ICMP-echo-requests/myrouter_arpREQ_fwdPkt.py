@@ -7,7 +7,7 @@ Basic IPv4 router (static routing) in Python.
 import sys
 import os
 import time
-import common
+import common as lab_common
 from ipaddress import IPv4Address, IPv4Network
 from switchyard.lib.userlib import *
 
@@ -91,7 +91,7 @@ class Router(object):
                 if not isinstance(src_ip, IPv4Address):
                     continue
 
-                for i in range(common.ARP_REQ_RETRY_LIMIT):
+                for i in range(lab_common.ARP_REQ_RETRY_LIMIT):
 
                     # Generate ARP Request
                     request = create_ip_arp_request(
@@ -106,7 +106,7 @@ class Router(object):
                     # Wait for ARP Reply
                     try:
                         timestamp, dev, pkt = self.net.recv_packet(
-                            timeout=common.PACKET_RECV_TIMEOUT
+                            timeout=lab_common.PACKET_RECV_TIMEOUT
                         )
 
                     except NoPackets:
@@ -150,7 +150,7 @@ class Router(object):
         reply_ip.src = ipv4.dst
         reply_ip.dst = ipv4.src
         reply_ip.protocol = IPProtocol.ICMP
-        reply_ip.ttl = 64
+        reply_ip.ttl = 32
 
         # Create ICMP Echo Reply
         reply_icmp = ICMP()
